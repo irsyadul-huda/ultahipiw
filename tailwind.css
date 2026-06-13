@@ -1,0 +1,608 @@
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffb6c1; /* Nuansa warna pink */
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden; /* Mencegah scroll dari animasi */
+      overscroll-behavior: none; /* Mencegah efek bounce/pull-to-refresh */
+      touch-action: manipulation; /* Mencegah double-tap zoom */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Falling hearts animation */
+    .fallingHeart {
+      position: absolute;
+      top: -10px;
+      color: rgba(255,105,180,0.4); /* pink love */
+      font-size: 8px;
+      pointer-events: none;
+      z-index: 1;
+      animation: fallHeart linear forwards;
+    }
+
+    @keyframes fallHeart {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    /* Views */
+    .view1, .view2, .view3 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    
+    .view2, .view3 {
+      opacity: 0;
+      pointer-events: none; /* disable clicks when hidden */
+    }
+    
+    .view2.active, .view3.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Container konten utama */
+    .content {
+      text-align: center;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      /* Glassmorphism with subtle 3D */
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 30px;
+      padding: 30px 50px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      transform: perspective(800px) rotateX(3deg) rotateY(-3deg);
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 2.2rem;
+      margin: 0;
+      font-weight: 800;
+      text-align: center;
+      position: relative;
+      display: inline-block;
+      letter-spacing: 1px;
+      padding: 0 15px;
+      /* Efek 3D Text Shadow yang lucu dan tebal */
+      text-shadow: 
+        1px 2px 0 #ff69b4, 
+        2px 4px 0 #e64a99, 
+        3px 6px 0 #c22774, 
+        0px 10px 15px rgba(0, 0, 0, 0.3);
+      transform: rotate(-2deg); /* Memberi kesan playful */
+    }
+
+    /* Hiasan unik (Pita & Kilau) pada teks */
+    h1::before {
+      content: '🎀';
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      font-size: 1.8rem;
+      text-shadow: none;
+      animation: hiasanGoyang 2.5s infinite ease-in-out;
+    }
+
+    h1::after {
+      content: '✨';
+      position: absolute;
+      bottom: -10px;
+      right: -15px;
+      font-size: 1.5rem;
+      text-shadow: none;
+      animation: hiasanGoyang 2.5s infinite ease-in-out 1s;
+    }
+
+    @keyframes hiasanGoyang {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+      50% { transform: translateY(-5px) scale(1.1) rotate(10deg); }
+    }
+
+    /* Icon kado utama */
+    .kado {
+      font-size: 4.5rem;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.1));
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    .kado:hover {
+      transform: scale(1.15) rotate(5deg);
+    }
+    
+    .kado:active {
+      transform: scale(0.9);
+    }
+
+    .animasi-amplop {
+      display: inline-block;
+      animation: beatAmplop 1.5s infinite;
+    }
+
+    @keyframes beatAmplop {
+      0%, 100% { transform: scale(1); }
+      15%, 45% { transform: scale(1.15) rotate(5deg); }
+      30% { transform: scale(1) rotate(-5deg); }
+    }
+
+    /* Animasi love menyebar */
+    .heart {
+      position: absolute;
+      color: #ff69b4; /* Love kecil pink */
+      pointer-events: none;
+      z-index: 20;
+      transition: transform 2.5s ease-out, opacity 2.5s ease-out;
+    }
+    
+    /* === STYLE UNTUK VIEW 2 === */
+    .stiker-container {
+      width: 110px;
+      height: 110px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+      margin-bottom: 15px;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      z-index: 10;
+    }
+
+    .stiker-container img {
+      width: 85px;
+      height: 85px;
+    }
+
+    .judul-ultah {
+      color: #fff;
+      font-size: 1.8rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      margin-bottom: 25px;
+      font-weight: 700;
+      z-index: 10;
+      text-align: center;
+    }
+
+    .teks-kado {
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+    }
+
+    .kumpulan-kado {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 5px;
+    }
+
+    .kado-kecil {
+      font-size: 2.5rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.1));
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .kado-kecil:hover {
+      transform: scale(1.1) translateY(-5px);
+    }
+    
+    .kado-hilang {
+      transform: scale(0) !important;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pesan-akhir {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.6;
+      margin: 0;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    /* Audio Control Panel */
+    .audio-control {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 15px;
+      padding: 10px 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .audio-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .icon-arrow {
+      transition: transform 0.3s ease;
+      font-size: 0.8rem;
+    }
+
+    .audio-control.open .icon-arrow {
+      transform: rotate(180deg);
+    }
+
+    .audio-panel {
+      max-height: 0;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0;
+    }
+
+    .audio-control.open .audio-panel {
+      max-height: 50px;
+      max-width: 50vw;
+      opacity: 1;
+      margin-top: 15px;
+    }
+
+    /* Styling Range Slider */
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 50vw;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 15px;
+      width: 15px;
+      border-radius: 50%;
+      background: #ff69b4;
+      cursor: pointer;
+      margin-top: -5px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 5px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 3px;
+    }
+    
+    /* Info Button */
+    .info-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 35px;
+      height: 35px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: bold;
+      font-family: serif;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+      user-select: none;
+    }
+    .info-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Info Overlay & Popup */
+    .info-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .info-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .info-popup {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 20px;
+      padding: 35px 25px 25px 25px;
+      width: 85%;
+      max-width: 350px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      transform: translateY(20px) scale(0.95);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .info-overlay.show .info-popup {
+      transform: translateY(0) scale(1);
+    }
+
+    .info-popup p {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      font-weight: 600;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 5px;
+      right: 15px;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      line-height: 1;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+    
+    /* Tombol-tombol Baru & View 4 */
+    .btn-utama {
+      background: #ff69b4;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #d13d8b, 0 10px 15px rgba(0,0,0,0.2);
+      transition: all 0.1s;
+      margin-top: 15px;
+    }
+    .btn-utama:active {
+      transform: translateY(5px);
+      box-shadow: 0 0 0 #d13d8b, 0 5px 5px rgba(0,0,0,0.2);
+    }
+    .btn-sekunder {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.6);
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    .btn-sekunder:hover {
+      background: rgba(255,255,255,0.4);
+    }
+    .btn-putih {
+      background: #fff;
+      color: #ff69b4;
+      box-shadow: 0 5px 0 #ccc, 0 10px 15px rgba(0,0,0,0.1);
+    }
+    .btn-putih:active {
+      box-shadow: 0 0 0 #ccc, 0 5px 5px rgba(0,0,0,0.1);
+    }
+    .popup-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .view4 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100vh;
+      position: absolute;
+      top: 0; left: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease-in-out;
+    }
+    .view4.active {
+      opacity: 1; pointer-events: auto;
+    }
+    .elegant-input {
+      width: 100%;
+      height: 120px;
+      background: rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 15px;
+      padding: 15px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: #333;
+      resize: none;
+      box-sizing: border-box;
+      outline: none;
+    }
+    .elegant-input::placeholder {
+      color: rgba(0,0,0,0.6);
+    }
+
+    #btnKlikSaya {
+      opacity: 0;
+      transform: scale(0.5) translateY(30px);
+      pointer-events: none;
+      transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    #btnKlikSaya.muncul-cute {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    /* VIEW 5: Cute Image & Glow */
+    .view5 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100vh;
+      position: absolute;
+      top: 0; left: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.5s ease-in-out;
+      z-index: 10;
+    }
+    .view5.active {
+      opacity: 1; pointer-events: auto;
+    }
+    .cute-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+    .cute-image {
+      width: 350px;
+      max-width: 90%;
+      z-index: 5;
+      border-radius: 15px;
+      animation: colorGlow 3s infinite alternate, heartbeatCute 3s infinite ease-in-out;
+    }
+    #particlesContainer {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: sparkleFloat 2s infinite ease-in-out alternate;
+    }
+    @keyframes colorGlow {
+      0% { filter: drop-shadow(0 0 20px #ffb6c1); }
+      50% { filter: drop-shadow(0 0 30px #ffffff); }
+      100% { filter: drop-shadow(0 0 20px #add8e6); }
+    }
+    @keyframes heartbeatCute {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    @keyframes sparkleFloat {
+      0% { transform: translate(-50%, -50%) scale(0.8) translateY(0); opacity: 0.6; }
+      100% { transform: translate(-50%, -50%) scale(1.2) translateY(-15px); opacity: 1; text-shadow: 0 0 10px #fff; }
+    }
+
+    /* Responsive layout */
+    @media (max-width: 600px) {
+      .content {
+        padding: 25px 20px;
+        width: 85%;
+        box-sizing: border-box;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      h1::before {
+        font-size: 1.4rem;
+        top: -15px;
+        left: -15px;
+      }
+      h1::after {
+        font-size: 1.2rem;
+        right: -10px;
+      }
+      .kado {
+        font-size: 3.5rem;
+      }
+      .judul-ultah {
+        font-size: 1.5rem;
+      }
+      .teks-kado {
+        font-size: 1.1rem;
+      }
+      .kado-kecil {
+        font-size: 2.2rem;
+      }
+      .kumpulan-kado {
+        gap: 10px;
+      }
+      .pesan-akhir {
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+      .audio-control {
+        top: 10px;
+        left: 10px;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+      input[type=range] {
+        width: 50vw;
+      }
+    }
