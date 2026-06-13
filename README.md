@@ -1,4 +1,4 @@
-# Ucapan Ulang Tahun Neng 💖
+# Ucapan Ulang Tahun Neng
 
 Proyek *website* sederhana ini dibuat khusus dari hati sebagai kado manis untuk mengucapkan selamat ulang tahun kepada Neng. *Website* ini dirancang dengan tema *glassmorphism* elegan, dihiasi berbagai stiker lucu, animasi lembut, musik latar manis, serta dilengkapi dengan fitur *secret pop-up* impian.
 
